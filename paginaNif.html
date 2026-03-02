@@ -101,7 +101,7 @@ function verificarNIF() {
 
     // Letras
     if (/[a-zA-Z]/.test(valor)) {
-        input.style.borderColor = "orange";
+        input.style.color = "orange";
         msg.style.color = "orange";
         msg.textContent = "O NIF não pode conter letras";
         return;
@@ -109,7 +109,7 @@ function verificarNIF() {
 
     // Apenas números
     if (!/^[0-9]*$/.test(valor)) {
-        input.style.borderColor = "orange";
+        input.style.color = "orange";
         msg.style.color = "orange";
         msg.textContent = "Use apenas números";
         return;
@@ -117,7 +117,7 @@ function verificarNIF() {
 
     // NIF válido
     if (/^[0-9]{9}$/.test(valor)) {
-        input.style.borderColor = "green";
+        input.style.color = "green";
         msg.style.color = "green";
         msg.textContent = "NIF verificado";
 
