@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Escola de Artes Martim Moniz</title>
+<link rel="stylesheet" href="style.css">
+<style>
+	
+	* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column; /* uma embaixo da outra */
+    justify-content: flex-end;  
+    align-items: flex-start;    
+    height: 100vh;
+    margin: 20px;
+    background: #f4f6f9;
+}
+
+.card{ <!-- inf sobre a escola-->
+    width: 260px;              
+    background: orange;        
+    padding: 15px;            
+    border-radius: 15px;      
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    overflow-wrap: break-word;
+}
+
+.card p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+	.home-btn {
+		position: fixed;
+		top: 20px;
+		left: 20px;
+		font-size: 26px;
+		text-decoration: none;
+		background: orange;
+		padding: 10px 14px;
+		border-radius: 50%;
+		box-shadow: 0 0 10px rgba(0,0,0,0.2);
+		transition: transform 0.2s ease;
+	}
+
+.home-btn:hover {
+    transform: scale(1.1);
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("bauhaus.jpg");
+    background-size: cover;        /* cobre o ecrã todo */
+    background-position: center;   /* centra a imagem */
+    background-repeat: no-repeat;  /* não repete */
+    background-attachment: fixed;  /* efeito elegante ao scroll */
+}
+.titulo-escola {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 78px;
+    font-weight: bold;
+    text-align: center;
+    color: orange;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+    font-family: Arial, sans-serif;
+}
+.carrossel {
+    width: 80%;
+    margin: 50px auto;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(6px);
+}
+
+.slides { 
+    display: flex;
+    width: 400%;
+    animation: slide 20s infinite;
+}
+
+.slides img {
+    width: 30%;
+    height: 220px;
+    object-fit: cover;
+}
+@keyframes slide {
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(0); }
+    25%  { transform: translateX(-20%); }
+    40%  { transform: translateX(-20%); }
+    45%  { transform: translateX(-40%); }
+    60%  { transform: translateX(-40%); }
+    65%  { transform: translateX(-60%); }
+    80%  { transform: translateX(-60%); }
+    85%  { transform: translateX(-80%); }
+    100% { transform: translateX(-80%); }
+}
+	</style>
+</head>
+<body>
+
+    <a href="paginaNif.html" class="home-btn"><img src="loja.png" alt="Loja de T-shirt"> Loja</a>
+		
+	<div class="titulo-escola">
+    Escola de Artes Martim Moniz
+</div>
+<div class="card">
+    <p><b>Horário</b></p>
+    <p>Abertura: 07:00h</p>
+    <p>Encerramento: 19:30h</p>
+</div>
+
+<div class="card">
+    <p><b>Morada</b></p>
+    <p>Rua Dom Hadad Shakar Halil ABilal</p>
+    <p>Lote: 69</p>
+</div>
+<div class="carrossel">
+    <div class="slides">
+        <img src="https://biblioteca.uartes.edu.ec/wp-content/uploads/sites/2/2019/02/Visita-BiblioUArtes.jpg">
+        <img src="https://londonfineartstudios.com/wp-content/uploads/2018/12/DSC04830-1-1600x1067.jpg">
+        <img src="https://prefeitura.pbh.gov.br/sites/default/files/estrutura-de-governo/whatsapp-image-2023-04-14-at-14.12.45.jpg">
+        <img src="https://mediotejo.net/wp-content/uploads/2023/01/escola-de-artes-do-norte-alentejano.jpg">
+        <img src="https://www.hagitaz.com/wp-content/uploads/2017/10/Yotsot-smaller.jpg">
+    </div>
+</div>
+</body>
+</html>

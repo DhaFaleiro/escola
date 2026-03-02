@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Loja de T-Shirts</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+    }
+
+    /* MENU */
+    .menu {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+        background: #222;
+    }
+
+    .menu select {
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 8px;
+        border: none;
+    }
+
+    /* GRID */
+    .container {
+        display: grid;
+        grid-template-columns: repeat(3, 220px);
+        gap: 30px;
+        justify-content: center;
+        margin: 40px 0;
+    }
+
+    .tshirt {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease, border 0.3s ease, opacity 0.3s;
+        border: 3px solid transparent;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+    .tshirt:hover {
+        transform: scale(1.15);
+    }
+
+    .tshirt img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .disponivel {
+        border: 3px solid green;
+    }
+
+    .indisponivel {
+        opacity: 0.4;
+    }
+	
+	.home-btn {
+		position: fixed;
+		top: 20px;
+		left: 20px;
+		font-size: 26px;
+		text-decoration: none;
+		background: orange;
+		padding: 10px 14px;
+		border-radius: 50%;
+		box-shadow: 0 0 10px rgba(0,0,0,0.2);
+		transition: transform 0.2s ease;
+	}
+
+.home-btn:hover {
+    transform: scale(1.1);
+}
+
+</style>
+</head>
+
+<body>
+<a href="escolaPaginaInical.html" class="home-btn"><img src="casa.png" alt="Voltar ao início"> Inicio</a>
+<!-- MENU -->
+<div class="menu">
+    <select id="tamanho" onchange="filtrar()">
+        <option value="">Tamanho</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+    </select>
+
+    <select id="cor" onchange="filtrar()">
+        <option value="">Cor</option>
+        <option value="preto">Preto</option>
+        <option value="branco">Branco</option>
+        <option value="vermelho">Vermelho</option>
+        <option value="azul">Azul</option>
+    </select>
+</div>
+
+<!-- T-SHIRTS -->
+<div class="container"> <!-- as T-Shirt disponiveis irão ficar com o as bordas verde-->
+    <div class="tshirt" data-tamanhos="S,M,L">
+        <img src="tshirt.jpg" alt="T-Shirt 1">
+    </div>
+
+    <div class="tshirt" data-tamanhos="M,L">
+        <img src="tshirt.jpg" alt="T-Shirt 2">
+    </div>
+
+    <div class="tshirt" data-tamanhos="S,XL">
+        <img src="tshirt.jpg" alt="T-Shirt 3">
+    </div>
+
+    <div class="tshirt" data-tamanhos="L,XL">
+        <img src="tshirt.jpg" alt="T-Shirt 4">
+    </div>
+
+    <div class="tshirt" data-tamanhos="S,M">
+        <img src="tshirt.jpg" alt="T-Shirt 5">
+    </div>
+
+    <div class="tshirt" data-tamanhos="M,XL">
+        <img src="tshirt.jpg" alt="T-Shirt 6">
+    </div>
+</div>
+
+<script>
+function filtrar() {
+    const tamanhoSelecionado = document.getElementById("tamanho").value;
+    const tshirts = document.querySelectorAll(".tshirt");
+
+    tshirts.forEach(tshirt => {
+        const tamanhos = tshirt.dataset.tamanhos.split(",");
+
+        tshirt.classList.remove("disponivel", "indisponivel");
+
+        if (tamanhoSelecionado) {
+            if (tamanhos.includes(tamanhoSelecionado)) {
+                tshirt.classList.add("disponivel");
+            } else {
+                tshirt.classList.add("indisponivel");
+            }
+        }
+    });
+}
+</script>
+
+</body>
+</html>

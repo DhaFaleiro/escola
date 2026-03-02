@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Verificação de NIF</title>
+
+<style>
+    body { <!-- centralizar a box -->
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f2f2f2;
+        font-family: Arial, sans-serif;
+    }
+
+    .box { 
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 25px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        width: 320px;
+		border: 4px solid #ff9900;
+
+    }
+
+    h2 {
+        margin: 0;
+        text-align: center;
+    }
+
+    input {
+        padding: 15px;
+        font-size: 18px;
+        width: 100%;
+        text-align: center;
+        border-radius: 12px;
+        border: 2px solid #ccc;
+        outline: none;
+    }
+
+    .msg {
+        height: 18px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+	.home-btn {
+		position: fixed;
+		top: 20px;
+		left: 20px;
+		font-size: 26px;
+		text-decoration: none;
+		background: orange;
+		padding: 10px 14px;
+		border-radius: 50%;
+		box-shadow: 0 0 10px rgba(0,0,0,0.2);
+		transition: transform 0.2s ease;
+	}
+
+.home-btn:hover {
+    transform: scale(1.1);
+}
+#fundoLivros {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background: #f7f7f7;
+}
+</style>
+</head>
+
+<body>
+<canvas id="fundoLivros"></canvas>
+<a href="escolaPaginaInical.html" class="home-btn"><img src="casa.png" alt="Voltar ao início"> Inicio</a>
+<div class="box">
+    <h2>Insira o seu NIF</h2>
+
+    <input 
+        type="text" 
+        id="nif" 
+        maxlength="9"
+        placeholder="9 dígitos"
+        oninput="verificarNIF()"
+    >
+
+    <div class="msg" id="mensagem"></div>
+</div>
+
+<script>
+function verificarNIF() {
+    const input = document.getElementById("nif");
+    const msg = document.getElementById("mensagem");
+    const valor = input.value;
+	
+
+    // Letras
+    if (/[a-zA-Z]/.test(valor)) {
+        input.style.borderColor = "orange";
+        msg.style.color = "orange";
+        msg.textContent = "O NIF não pode conter letras";
+        return;
+    }
+
+    // Apenas números
+    if (!/^[0-9]*$/.test(valor)) {
+        input.style.borderColor = "orange";
+        msg.style.color = "orange";
+        msg.textContent = "Use apenas números";
+        return;
+    }
+
+    // NIF válido
+    if (/^[0-9]{9}$/.test(valor)) {
+        input.style.borderColor = "green";
+        msg.style.color = "green";
+        msg.textContent = "NIF verificado";
+
+        setTimeout(() => {
+            window.location.href = "paginatshirt.html";
+        }, 800);
+        return;
+    }
+
+    // Neutro
+    input.style.borderColor = "#ccc";
+    msg.textContent = "";
+}
+
+const canvas = document.getElementById("fundoLivros");
+	const ctx = canvas.getContext("2d");
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+const livros = [];
+
+for (let i = 0; i < 30; i++) {
+    livros.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        w: 30 + Math.random() * 20,
+        h: 40 + Math.random() * 30,
+        dy: 0.3 + Math.random() * 0.5,
+        cor: `hsla(${Math.random() * 360}, 40%, 60%, 0.35)`
+    });
+}
+
+function desenharLivro(l) {
+    ctx.fillStyle = l.cor;
+    ctx.fillRect(l.x, l.y, l.w, l.h);
+
+    // lombada
+    ctx.fillStyle = "rgba(255,255,255,0.5)";
+    ctx.fillRect(l.x + 4, l.y, 4, l.h);
+}
+
+function animar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    livros.forEach(l => {
+        desenharLivro(l);
+        l.y += l.dy;
+
+        if (l.y > canvas.height + l.h) {
+            l.y = -l.h;
+            l.x = Math.random() * canvas.width;
+        }
+    });
+
+    requestAnimationFrame(animar);
+}
+
+animar();
+</script>
+
+</body>
+</html>
